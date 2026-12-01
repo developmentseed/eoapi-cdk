@@ -22,7 +22,7 @@ stac-api = { path = "lib/stac-api/runtime" }
 
 [dependency-groups]
 deploy = [
-    "aws-cdk-lib==2.268.0",
+    "aws-cdk-lib==2.278.0",
     "constructs==10.5.0",
     "pydantic>=2.11.5",
     "pydantic-settings[yaml]>=2.8.1",
