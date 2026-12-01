@@ -45,6 +45,20 @@ def asset_missing():
         yield m
 
 
+def test_list_uses_application_state_settings(api_client, app, mock_table, monkeypatch):
+    from src import config, dependencies
+
+    settings = config.settings.model_copy(update={"dynamodb_table": mock_table.name})
+    monkeypatch.setattr(app.state, "settings", settings)
+    monkeypatch.setattr(config.settings, "dynamodb_table", "incorrect-table")
+    with monkeypatch.context() as overrides:
+        overrides.delitem(app.dependency_overrides, dependencies.get_table)
+        response = api_client.get(ingestion_endpoint)
+
+    assert response.status_code == 200
+    assert response.json() == {"items": [], "next": None}
+
+
 class TestCreate:
     @pytest.fixture(autouse=True)
     def setup(

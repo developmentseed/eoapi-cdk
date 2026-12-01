@@ -15,7 +15,7 @@ token_scheme = security.HTTPBearer()
 
 
 def get_settings(request: Request) -> config.Settings:
-    return request.app.extra["settings"]
+    return request.app.state.settings
 
 
 def get_jwks_url(settings: config.Settings = Depends(get_settings)) -> str:
