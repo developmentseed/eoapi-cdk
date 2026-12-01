@@ -16,21 +16,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install uv
-        uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: "0.7.*"
+          version: "0.13.10"
+          python-version: "3.14"
           enable-cache: true
 
       - name: Install PostgreSQL and PostGIS
         run: |
           sudo apt-get update
-          sudo apt-get install -y postgresql postgresql-contrib postgresql-16-postgis-3
-          sudo service postgresql start
-          pg_isready
+          sudo apt-get install -y postgresql-18 postgresql-18-postgis-3
 
       - name: Install dependencies
         run: |
           uv sync
 
       - name: Run tests
-        run: uv run pytest
+        run: uv run pytest --postgresql-exec=/usr/lib/postgresql/18/bin/pg_ctl
