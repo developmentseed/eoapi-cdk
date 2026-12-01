@@ -596,7 +596,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.0" },
     { name = "pydantic-settings", specifier = ">=2.0" },
     { name = "pydantic-ssm-settings", specifier = ">=1.0,<2.0" },
-    { name = "pypgstac", specifier = ">=0.9,<0.10" },
+    { name = "pypgstac" },
     { name = "requests", specifier = ">=2.27" },
     { name = "stac-pydantic", specifier = ">=3.0,<4.0" },
 ]
