@@ -7,7 +7,8 @@ jobs:
   build_package_and_deploy:
     name: Build, package and deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Allow 40 minutes for setup in addition to the deploy, checks, and teardown budgets.
+    timeout-minutes: 210
     env:
       AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION_DEPLOY }}
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID_DEPLOY }}
@@ -61,6 +62,7 @@ jobs:
 
       - name: Deploy test stack
         id: deploy_step
+        timeout-minutes: 60
         env:
           PROJECT_ID: ${{ steps.short-sha.outputs.sha }}
         run: |
@@ -74,6 +76,7 @@ jobs:
 
       - name: Get stack outputs and run operational checks
         id: operational_checks
+        timeout-minutes: 20
         env:
           PROJECT_ID: ${{ steps.short-sha.outputs.sha }}
         run: |
@@ -355,6 +358,7 @@ jobs:
 
       - name: Tear down any infrastructure
         if: always()
+        timeout-minutes: 90
         env:
           PROJECT_ID: ${{ steps.short-sha.outputs.sha }}
         run: |

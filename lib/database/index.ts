@@ -391,10 +391,9 @@ export interface PgStacDatabaseProps extends rds.DatabaseInstanceProps {
   /**
    * SSM parameter path for the PgBouncer EC2 instance machine image (AMI).
    *
-   * Defaults to the latest Ubuntu Noble AMI (`current`). For stable deployments
-   * where EC2 replacement should only happen on explicit intent, pin this to a
-   * specific date-versioned path:
-   *   /aws/service/canonical/ubuntu/server/noble/stable/YYYYMMDD.X/amd64/hvm/ebs-gp3/ami-id
+   * Defaults to a date-versioned Ubuntu Noble AMI, so Canonical releases do
+   * not trigger EC2 replacement. Override this path to select another build:
+   *   /aws/service/canonical/ubuntu/server/noble/stable/YYYYMMDD/amd64/hvm/ebs-gp3/ami-id
    *
    * To list available date-versioned paths in your region:
    *   aws ssm get-parameters-by-path --path "/aws/service/canonical/ubuntu/server/noble/stable/" --recursive --query "Parameters[?ends_with(Name, 'amd64/hvm/ebs-gp3/ami-id')].Name"
@@ -404,7 +403,7 @@ export interface PgStacDatabaseProps extends rds.DatabaseInstanceProps {
    * With addPatchManager: true (default), SSM Patch Manager handles OS security
    * updates without requiring instance replacement.
    *
-   * @default /aws/service/canonical/ubuntu/server/noble/stable/20260218/amd64/hvm/ebs-gp3/ami-id
+   * @default /aws/service/canonical/ubuntu/server/noble/stable/20261205/amd64/hvm/ebs-gp3/ami-id
    */
   readonly pgbouncerAmiSsmParameter?: string;
 

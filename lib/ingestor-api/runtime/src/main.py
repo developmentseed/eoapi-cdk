@@ -3,10 +3,8 @@ from fastapi import Depends, FastAPI, HTTPException
 from . import collection as collection_loader
 from . import config, dependencies, schemas, services
 
-app = FastAPI(
-    root_path=config.settings.root_path,
-    settings=config.settings,
-)
+app = FastAPI(root_path=config.settings.root_path)
+app.state.settings = config.settings
 
 
 @app.get("/ingestions", response_model=schemas.ListIngestionResponse, tags=["Ingestion"])

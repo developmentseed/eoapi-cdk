@@ -78,7 +78,7 @@ async function sendResponse(
 
 async function waitForInstanceReady(
   instanceId: string,
-  maxWaitMinutes: number = 8
+  maxWaitMinutes: number = 4
 ): Promise<boolean> {
   console.log(
     `Waiting for instance ${instanceId} to be ready for SSM commands...`
