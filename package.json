@@ -13,7 +13,7 @@
     "clean": "git clean -Xdf lib",
     "package": "jsii-pacmak -v",
     "docgen": "mkdir -p docs && jsii-docgen -o docs/index.md",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test tests/*.test.cjs",
     "install:all": "npm ci && cd lib/database/lambda/pgbouncer-secret-updater && npm ci && cd ../../../../"
   },
   "keywords": [],
