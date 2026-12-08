@@ -252,7 +252,8 @@ export class PgBouncer extends Construct {
       {
         runtime: lambda.Runtime.NODEJS_LATEST,
         handler: "index.handler",
-        timeout: Duration.minutes(10),
+        // Allow 4 minutes for SSM registration and 10 for command polling.
+        timeout: Duration.minutes(15),
         code: lambda.Code.fromAsset(
           path.join(__dirname, "lambda/pgbouncer-health-check"),
         ),
