@@ -12,6 +12,13 @@
 
 * apply security patches and freeze ingestor-api deps ([#246](https://github.com/developmentseed/eoapi-cdk/issues/246)) ([e64ee74](https://github.com/developmentseed/eoapi-cdk/commit/e64ee74792bfa39969799dd9050c46100d5ce4ae))
 
+## [11.8.3](https://github.com/developmentseed/eoapi-cdk/compare/v11.8.2...v11.8.3) (2026-12-08)
+
+
+### Bug Fixes
+
+* refresh dependency locks, update pgbouncer ami ([#332](https://github.com/developmentseed/eoapi-cdk/issues/332)) ([25628cd](https://github.com/developmentseed/eoapi-cdk/commit/25628cd30cc6592fbd915d71632ce4d647220626))
+
 ## [11.8.2](https://github.com/developmentseed/eoapi-cdk/compare/v11.8.1...v11.8.2) (2026-11-04)
 
 
